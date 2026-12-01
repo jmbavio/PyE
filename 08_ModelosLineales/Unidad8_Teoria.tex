@@ -12,6 +12,7 @@
 \usepackage{enumitem}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\setlength{\emergencystretch}{2em}
 
 \theoremstyle{plain}
 \newtheorem{teorema}{Teorema}[section]
@@ -84,7 +85,7 @@ E(Y\mid X=x) = \beta_0+\beta_1 x, \qquad V(Y\mid X=x)=\sigma^2.
 La recta $\beta_0+\beta_1 x$ describe cómo cambia la \emph{media condicional} de $Y$ a medida que cambia $x$; el parámetro $\sigma^2$ mide la dispersión de $Y$ alrededor de esa media, y por homocedasticidad esa dispersión es la misma para todo $x$. Es un error conceptual frecuente creer que la regresión ``predice $Y$ exactamente''; en rigor, predice la \emph{media condicional} de $Y$, y $\sigma^2$ cuantifica cuánto puede desviarse una observación individual de esa media.
 \end{observacion}
 
-Formalmente, disponemos de una muestra de $n$ pares de observaciones $(x_1,y_1),(x_2,y_2),\dots,(x_n,y_n)$, donde cada $y_i$ se interpreta como la realización de la variable aleatoria
+Formalmente, disponemos de una muestra de $n$ pares de observaciones $(x_1,y_1),\allowbreak(x_2,y_2),\allowbreak\dots,\allowbreak(x_n,y_n)$, donde cada $y_i$ se interpreta como la realización de la variable aleatoria
 \[
 Y_i = \beta_0+\beta_1 x_i + \varepsilon_i, \qquad i=1,\dots,n,
 \]
@@ -813,9 +814,10 @@ Estos cuatro supuestos son formalmente idénticos, en su naturaleza, a los que s
 \subsection{Notación para los datos}
 
 Es conveniente introducir la siguiente notación, estándar en el tratamiento del ANOVA de un factor:
-\[
-\bar Y_{i\cdot} = \frac{1}{n_i}\sum_{j=1}^{n_i} Y_{ij} \quad \text{(media muestral del tratamiento } i\text{)}, \qquad \bar Y_{\cdot\cdot} = \frac1N\sum_{i=1}^k\sum_{j=1}^{n_i} Y_{ij} \quad \text{(media general de todas las observaciones).}
-\]
+\begin{gather*}
+\bar Y_{i\cdot} = \frac{1}{n_i}\sum_{j=1}^{n_i} Y_{ij} \quad \text{(media muestral del tratamiento } i\text{)}, \\
+\bar Y_{\cdot\cdot} = \frac1N\sum_{i=1}^k\sum_{j=1}^{n_i} Y_{ij} \quad \text{(media general de todas las observaciones).}
+\end{gather*}
 
 \subsection{Descomposición de la suma de cuadrados total: demostración algebraica completa}
 
@@ -886,9 +888,10 @@ Esta descomposición paralela —de sumas de cuadrados y de grados de libertad s
 \subsection{Cuadrados medios y sus valores esperados}
 
 Dividiendo cada suma de cuadrados por sus correspondientes grados de libertad se obtienen los \textbf{cuadrados medios}:
-\[
-CMTr = \frac{SCTr}{k-1} \quad \text{(cuadrado medio entre tratamientos)}, \qquad CME = \frac{SCE}{N-k} \quad \text{(cuadrado medio del error)}.
-\]
+\begin{gather*}
+CMTr = \frac{SCTr}{k-1} \quad \text{(cuadrado medio entre tratamientos)}, \\
+CME = \frac{SCE}{N-k} \quad \text{(cuadrado medio del error)}.
+\end{gather*}
 
 El siguiente resultado —que enunciamos sin demostración completa, por requerir manipulaciones algebraicas más extensas, aunque damos la idea esencial— es la clave conceptual de todo el análisis de la varianza: explica \emph{por qué} comparar $CMTr$ con $CME$ es un procedimiento razonable para contrastar $H_0$.
 
@@ -1032,9 +1035,10 @@ Aquí $k=4$, $n_i=5$ para todo $i$ (diseño equilibrado), $N=20$, y el total gen
 
 \medskip
 \noindent\textbf{Medias por tratamiento.}
-\[
-\bar Y_{A\cdot}=\frac{115}{5}=23.0, \quad \bar Y_{B\cdot}=\frac{140}{5}=28.0, \quad \bar Y_{C\cdot}=\frac{105}{5}=21.0, \quad \bar Y_{D\cdot}=\frac{125}{5}=25.0, \quad \bar Y_{\cdot\cdot}=\frac{485}{20}=24.25.
-\]
+\begin{gather*}
+\bar Y_{A\cdot}=\frac{115}{5}=23.0, \quad \bar Y_{B\cdot}=\frac{140}{5}=28.0, \quad \bar Y_{C\cdot}=\frac{105}{5}=21.0, \quad \bar Y_{D\cdot}=\frac{125}{5}=25.0, \\
+\bar Y_{\cdot\cdot}=\frac{485}{20}=24.25.
+\end{gather*}
 Las medias muestrales difieren notoriamente entre sí (van de $21.0$ a $28.0$); el ANOVA cuantificará si esa diferencia es estadísticamente significativa o si es atribuible al azar.
 
 \medskip
@@ -1043,10 +1047,10 @@ Las medias muestrales difieren notoriamente entre sí (van de $21.0$ a $28.0$); 
 SCTo = \sum_{i,j}Y_{ij}^2 - \frac{T^2}{N} = 11935-\frac{485^2}{20} = 11935-11761.25 = 173.75,
 \]
 \[
-SCTr = \sum_{i=1}^4\frac{T_i^2}{n_i} - \frac{T^2}{N} = \frac{115^2+140^2+105^2+125^2}{5} - 11761.25 = \frac{13225+19600+11025+15625}{5}-11761.25
+SCTr = \sum_{i=1}^4\frac{T_i^2}{n_i} - \frac{T^2}{N} = \frac{115^2+140^2+105^2+125^2}{5} - 11761.25
 \]
 \[
-= \frac{59475}{5}-11761.25 = 11895-11761.25 = 133.75,
+= \frac{13225+19600+11025+15625}{5}-11761.25 = \frac{59475}{5}-11761.25 = 11895-11761.25 = 133.75,
 \]
 \[
 SCE = SCTo-SCTr = 173.75-133.75 = 40.0.
@@ -1117,9 +1121,10 @@ con $N-2=4$ grados de libertad, de modo que $T^2\approx13.50$.
 \[
 SCTo = 271-\frac{39^2}{6} = 271-253.5 = 17.5, \qquad SCTr = \frac{15^2}{3}+\frac{24^2}{3}-253.5 = 75+192-253.5=13.5,
 \]
-\[
-SCE = 17.5-13.5=4.0, \qquad CMTr=\frac{13.5}{1}=13.5, \qquad CME=\frac{4.0}{4}=1.0, \qquad F=\frac{13.5}{1.0}=13.5.
-\]
+\begin{gather*}
+SCE = 17.5-13.5=4.0, \qquad CMTr=\frac{13.5}{1}=13.5, \\
+CME=\frac{4.0}{4}=1.0, \qquad F=\frac{13.5}{1.0}=13.5.
+\end{gather*}
 Efectivamente $F\approx13.5\approx T^2$ (la pequeña discrepancia se debe únicamente al redondeo intermedio), verificando numéricamente el Teorema 4.5.
 \end{ejemplo}
 
@@ -1147,9 +1152,10 @@ Retomando el Ejemplo 4.4, con $CME=2.5$, $n=5$, $k=4$, $N-k=16$, y usando un val
 HSD = 4.05\sqrt{\frac{2.5}{5}} = 4.05\sqrt{0.5} \approx 4.05(0.7071) \approx 2.86.
 \]
 Las diferencias absolutas entre las medias muestrales son:
-\[
-|\bar Y_{B\cdot}-\bar Y_{A\cdot}|=5, \quad |\bar Y_{B\cdot}-\bar Y_{C\cdot}|=7, \quad |\bar Y_{B\cdot}-\bar Y_{D\cdot}|=3, \quad |\bar Y_{D\cdot}-\bar Y_{C\cdot}|=4, \quad |\bar Y_{A\cdot}-\bar Y_{D\cdot}|=2, \quad |\bar Y_{A\cdot}-\bar Y_{C\cdot}|=2.
-\]
+\begin{gather*}
+|\bar Y_{B\cdot}-\bar Y_{A\cdot}|=5, \quad |\bar Y_{B\cdot}-\bar Y_{C\cdot}|=7, \quad |\bar Y_{B\cdot}-\bar Y_{D\cdot}|=3, \\
+|\bar Y_{D\cdot}-\bar Y_{C\cdot}|=4, \quad |\bar Y_{A\cdot}-\bar Y_{D\cdot}|=2, \quad |\bar Y_{A\cdot}-\bar Y_{C\cdot}|=2.
+\end{gather*}
 Comparando cada diferencia con $HSD\approx2.86$: todos los pares resultan significativamente distintos entre sí (diferencia mayor que $2.86$), \textbf{excepto} el par (A, C), cuya diferencia de $2$ décimas de mm no alcanza a ser estadísticamente significativa al $5\%$. La conclusión práctica, más informativa que el solo rechazo global de $H_0$, es que la máquina B produce piezas con un diámetro medio claramente mayor que las otras tres, la máquina C tiende al diámetro más bajo, y las máquinas A y C no se distinguen claramente entre sí con estos datos.
 \end{ejemplo}
 
@@ -1163,9 +1169,10 @@ A esta altura debería resultar evidente el fuerte paralelismo estructural entre
 \[
 \text{observación} = \text{parte sistemática (explicada por el modelo)} + \text{error aleatorio},
 \]
-\[
-\textbf{Regresión: } Y_i=\beta_0+\beta_1x_i+\varepsilon_i, \quad SCT=SCR+SCE; \qquad \textbf{ANOVA: } Y_{ij}=\mu+\tau_i+\varepsilon_{ij}, \quad SCTo=SCTr+SCE.
-\]
+\begin{gather*}
+\textbf{Regresión: } Y_i=\beta_0+\beta_1x_i+\varepsilon_i, \quad SCT=SCR+SCE; \\
+\textbf{ANOVA: } Y_{ij}=\mu+\tau_i+\varepsilon_{ij}, \quad SCTo=SCTr+SCE.
+\end{gather*}
 En ambos casos se descompone ortogonalmente la variabilidad total en una parte explicada por el modelo y una parte residual, se cuentan y descomponen los grados de libertad, se arma una tabla ANOVA, y se contrasta la significancia mediante un cociente $F=CM_{\text{explicado}}/CME$. De hecho, el ANOVA de un factor puede reescribirse formalmente como un caso particular de \textbf{regresión múltiple}, usando $k-1$ variables indicadoras (\emph{dummy}) que codifican la pertenencia de cada observación a un tratamiento: en ese sentido, regresión y ANOVA no son dos técnicas distintas, sino dos presentaciones del mismo \textbf{modelo lineal general}, la primera pensada para una regresora cuantitativa continua y la segunda para un factor cualitativo (categórico). Esta unificación —que en un curso más avanzado de modelos lineales se desarrolla en toda su generalidad, incluyendo regresión múltiple, ANOVA de dos o más factores, y análisis de la covarianza (ANCOVA)— es la razón profunda por la cual ambos temas comparten capítulo en esta unidad, y por la cual todas las herramientas desarrolladas (sumas de cuadrados, grados de libertad, cuadrados medios, estadístico $F$) tienen exactamente la misma forma en ambos casos.
 
 \subsection{Síntesis integradora: de la probabilidad axiomática a los modelos lineales}

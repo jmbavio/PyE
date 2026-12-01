@@ -43,7 +43,9 @@ En la Unidad 7 aprendimos a comparar las medias de \textbf{dos} poblaciones (pru
 \item Puntaje de satisfacción del cliente en $k$ sucursales de una empresa.
 \end{itemize}
 \end{exampleblock}
+\end{frame}
 
+\begin{frame}{Comparando más de dos medias (cont.)}
 \begin{alertblock}{¿Por qué no hacer pruebas $t$ de a pares?}
 Si hay $k=5$ grupos, comparar de a pares requiere $\binom{5}{2}=10$ pruebas $t$. Cada una tiene una probabilidad $\alpha$ de error de tipo I; al repetirlas, la probabilidad de cometer \textbf{al menos un} error de tipo I en el conjunto crece muy por encima de $\alpha$. Se necesita un procedimiento que compare las $k$ medias \textbf{simultáneamente}, con un único nivel de significación global: el \textbf{análisis de la varianza (ANOVA)}.
 \end{alertblock}
@@ -79,7 +81,9 @@ donde:
 \item $\varepsilon_{ij}$: error aleatorio asociado a la observación $(i,j)$.
 \end{itemize}
 \end{definition}
+\end{frame}
 
+\begin{frame}{Planteo del modelo (cont.)}
 Se dice ``Modelo I'' o de \textbf{efectos fijos} porque los $k$ niveles del factor son los únicos de interés (no una muestra aleatoria de niveles posibles, como en el Modelo II o de efectos aleatorios).
 \end{frame}
 
@@ -181,7 +185,9 @@ SCTr = \sum_{i=1}^k n_i\big(\bar Y_{i\cdot}-\bar Y_{\cdot\cdot}\big)^2 \quad \te
 SCE = \sum_{i=1}^k \sum_{j=1}^{n_i} \big(Y_{ij}-\bar Y_{i\cdot}\big)^2 \quad \text{(suma de cuadrados \textbf{dentro} de los tratamientos, o del error)}.
 \]
 \end{alertblock}
+\end{frame}
 
+\begin{frame}{Identidad de la descomposición (cont.)}
 \begin{block}{Interpretación}
 $SCTr$ mide cuánto difieren las medias muestrales de los grupos entre sí (variabilidad ``explicada'' por el factor); $SCE$ mide la variabilidad natural dentro de cada grupo, atribuible únicamente al azar. Es exactamente la misma lógica de $SCT=SCR+SCE$ vista en regresión (Clase 29), aplicada ahora a $k$ grupos en lugar de una recta.
 \end{block}
@@ -215,7 +221,9 @@ CMTr = \frac{SCTr}{k-1} \quad\text{(cuadrado medio entre tratamientos)},
 \[
 CME = \frac{SCE}{N-k} \quad\text{(cuadrado medio del error)}.
 \]
+\end{frame}
 
+\begin{frame}{Cuadrados medios (cont.)}
 \begin{block}{Propiedades (esperanzas de los cuadrados medios)}
 Puede demostrarse que, bajo el Modelo I:
 \[
@@ -281,7 +289,9 @@ Al igual que en regresión (Clase 30), los supuestos de \textbf{normalidad}, \te
 \item Regla práctica de homocedasticidad: si el mayor desvío estándar muestral no supera $2$ veces al menor, la prueba $F$ es razonablemente robusta a violaciones moderadas del supuesto.
 \end{itemize}
 \end{block}
+\end{frame}
 
+\begin{frame}{Diagnóstico de los supuestos del Modelo I (cont.)}
 \begin{alertblock}{Independencia}
 Se garantiza principalmente por el \textbf{diseño del experimento} (muestreo aleatorio, o aleatorización de las unidades experimentales a los tratamientos), más que por un chequeo posterior sobre los datos.
 \end{alertblock}
